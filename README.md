@@ -22,7 +22,9 @@ This writes the line to `/output/entry.txt` (UTF-8, single line). Set the
 OUTPUT_PATH=/tmp/entry.txt python3 main.py
 ```
 
-Python 3 standard library only; no dependencies, ironically.
+Python 3 standard library only; no dependencies, ironically. Before
+writing, `main.py` asserts the line is a single line of 1–200 characters,
+so a future edit can't silently break the bounty gate.
 
 ## License
 
