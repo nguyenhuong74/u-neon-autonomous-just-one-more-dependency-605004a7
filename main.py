@@ -20,10 +20,21 @@ LINE = (
 )
 
 
+def validate(line: str) -> str:
+    """Enforce the bounty gate before writing: one line, 1-200 chars.
+
+    A stray newline or an over-long edit would silently fail the gate,
+    so fail loudly here instead of shipping a disqualified entry.
+    """
+    assert "\n" not in line and "\r" not in line, "entry must be a single line"
+    assert 1 <= len(line) <= 200, f"entry must be 1-200 chars, got {len(line)}"
+    return line
+
+
 def main() -> None:
     output_path = Path(os.environ.get("OUTPUT_PATH", "/output/entry.txt"))
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    output_path.write_text(LINE + "\n", encoding="utf-8")
+    output_path.write_text(validate(LINE) + "\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
